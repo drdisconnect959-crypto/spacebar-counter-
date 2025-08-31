@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spacebar Counter</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      font-family: Arial, sans-serif;
+      margin: 0;
+      color: white;
+      text-align: center;
+    }
+    .container {
+      background: rgba(0, 0, 0, 0.5);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.3);
+    }
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 15px;
+    }
+    #counter {
+      font-size: 3rem;
+      margin: 20px 0;
+      font-weight: bold;
+    }
+    button {
+      background: #ff9800;
+      border: none;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 10px;
+      cursor: pointer;
+      color: white;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #e68900;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🚀 Spacebar Counter 🚀</h1>
+    <p>Press the <b>Spacebar</b> key to increase the counter!</p>
+    <div id="counter">0</div>
+    <button onclick="resetCounter()">Reset</button>
+  </div>
+
+  <script>
+    let count = 0;
+
+    // Load saved count from localStorage
+    if (localStorage.getItem("spaceCount")) {
+      count = parseInt(localStorage.getItem("spaceCount"));
+      document.getElementById("counter").textContent = count;
+    }
+
+    // Increase count on spacebar press
+    document.addEventListener("keydown", (event) => {
+      if (event.code === "Space") {
+        event.preventDefault();
+        count++;
+        document.getElementById("counter").textContent = count;
+        localStorage.setItem("spaceCount", count);
+      }
+    });
+
+    // Reset function
+    function resetCounter() {
+      count = 0;
+      document.getElementById("counter").textContent = count;
+      localStorage.setItem("spaceCount", count);
+    }
+  </script>
+</body>
+</html>
